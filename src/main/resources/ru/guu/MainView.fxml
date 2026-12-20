@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="ru.guu.MainView" spacing="12">
+    <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+    <Label text="Список пользователей" style="-fx-font-size: 22px;"/>
+    <HBox spacing="8">
+        <TextField fx:id="name" promptText="Имя" HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="email" promptText="Email" HBox.hgrow="ALWAYS"/>
+        <Button text="Добавить" onAction="#add" id="add"/>
+    </HBox>
+    <ListView fx:id="list" VBox.vgrow="ALWAYS"/>
+    <HBox spacing="8">
+        <Button text="Загрузить JSON" onAction="#importJson" id="import"/>
+        <Button text="Сохранить JSON" onAction="#exportJson" id="export"/>
+    </HBox>
+    <TextArea fx:id="message" editable="false" wrapText="true" prefRowCount="4" focusTraversable="false"/>
+</VBox>
