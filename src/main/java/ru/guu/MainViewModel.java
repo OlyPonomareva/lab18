@@ -34,15 +34,21 @@ public class MainViewModel {
     }
 
     private boolean save(List<User> input) {
+        String result;
         try {
-            String result = repository.add(input);
-            reload();
-            message.set(result);
-            return true;
+            result = repository.add(input);
         } catch (SQLException e) {
             message.set("Ошибка базы. Данные не импортированы: " + e.getMessage());
             return false;
         }
+        try {
+            reload();
+            message.set(result);
+        } catch (SQLException e) {
+            // Вставки уже подтверждены. Ошибка чтения не отменяет сохранение.
+            message.set(result + "\nДанные сохранены, но список не обновлён: " + e.getMessage());
+        }
+        return true;
     }
 
     public void importFile(File file) {

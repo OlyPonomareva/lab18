@@ -86,4 +86,20 @@ class UserTest {
         assertEquals(1, m.users.size());
         assertTrue(m.message.get().contains("Добавлено: 1, отклонено: 2"));
     }
+    @Test void readFailureDoesNotClaimRollbackAfterCommit() throws Exception {
+        UserRepository repository = new UserRepository(database()) {
+            private int reads;
+            @Override
+            public List<User> read() throws SQLException {
+                if (++reads > 1) throw new SQLException("Ошибка чтения");
+                return super.read();
+            }
+        };
+        MainViewModel m = new MainViewModel(repository);
+        m.add("Анна", "a@x");
+        assertEquals(1, new UserRepository(database()).read().size());
+        assertTrue(m.message.get().contains("Добавлено: 1"));
+        assertTrue(m.message.get().contains("Данные сохранены, но список не обновлён"));
+        assertFalse(m.message.get().contains("Данные не импортированы"));
+    }
 }
